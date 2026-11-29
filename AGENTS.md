@@ -17,3 +17,6 @@ As versões exatas estão no `package.json`.
 - `npm run dev`: servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm run start`: roda o build de produção
+- `npm run lint`: roda o ESLint (`eslint .`)
+- `npm run format`: formata os arquivos com o Prettier
+- `npm run format:check`: verifica a formatação sem alterar arquivos
