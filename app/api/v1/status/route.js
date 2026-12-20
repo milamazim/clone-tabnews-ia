@@ -11,10 +11,9 @@ export async function GET() {
         (
           SELECT count(*)::int
           FROM pg_stat_activity
-          WHERE datname = $1
+          WHERE datname = current_database()
         ) AS opened_connections;
     `,
-    values: [process.env.POSTGRES_DB],
   });
 
   const { version, max_connections, opened_connections } = result.rows[0];
