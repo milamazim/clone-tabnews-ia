@@ -40,6 +40,10 @@ async function waitForServer(baseUrl, child) {
 }
 
 export default async function setup(project) {
+  // O "next start" roda em modo de produção e não lê o .env.development,
+  // então as credenciais do banco local são carregadas aqui e herdadas pelo servidor.
+  process.loadEnvFile(".env.development");
+
   const port = await getFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
   const nextBin = require.resolve("next/dist/bin/next");
