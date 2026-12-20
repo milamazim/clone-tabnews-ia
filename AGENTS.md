@@ -20,6 +20,7 @@ As versões exatas estão no `package.json`.
 - `npm run lint`: roda o ESLint (`eslint .`)
 - `npm run format`: formata os arquivos com o Prettier
 - `npm run format:check`: verifica a formatação sem alterar arquivos
+- `npm test`: faz o build de produção e roda os testes do Vitest (`tests/`) contra um servidor `next start` iniciado automaticamente
 
 ## Hook de pre-commit
 
