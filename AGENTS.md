@@ -37,3 +37,13 @@ Toda rota precisa de um teste E2E em `tests/`. O teste faz requisições HTTP de
 ## Hook de pre-commit
 
 O Husky roda o lint-staged antes de cada commit (`.husky/pre-commit`). Nos arquivos staged, ele aplica `eslint --fix` e `prettier --write` nos arquivos JS e `prettier --write` nos demais. Se houver erro de lint ou de formatação, o commit é bloqueado.
+
+## Fluxo de trabalho com Git
+
+Siga o GitHub Flow. Toda mudança entra na `main` por pull request, nunca por commit direto:
+
+1. Atualize a `main` antes de começar: `git switch main` e `git pull --ff-only`.
+2. Crie uma branch com nome descritivo a partir dela: `git switch -c nome-da-branch`.
+3. Faça os commits, envie a branch com `git push -u origin nome-da-branch` e abra um pull request para a `main`.
+4. Faça o merge só depois que os checks do CI passarem.
+5. Depois do merge, volte para a `main`, atualize-a e apague a branch local (`git branch -d nome-da-branch`) e a remota (`git push origin --delete nome-da-branch`).
